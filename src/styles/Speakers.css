@@ -1,0 +1,71 @@
+.speakers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.speaker-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.speaker-card__monogram {
+  width: 52px;
+  height: 52px;
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.125rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1.15rem;
+  border-bottom: 3px solid var(--color-cerulean);
+}
+
+.speaker-card__name {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--color-navy);
+  margin-bottom: 0.25rem;
+}
+
+.speaker-card__role {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-cerulean);
+  margin-bottom: 0.35rem;
+}
+
+.speaker-card__org {
+  font-size: 0.8125rem;
+  color: var(--color-text-subtle);
+  margin-bottom: 0.85rem;
+}
+
+.speaker-card__topic {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 1024px) {
+  .speakers-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .speakers-grid {
+    grid-template-columns: 1fr;
+  }
+}

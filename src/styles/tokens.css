@@ -1,0 +1,39 @@
+:root {
+  /* Brand Palette (Extracted from SAFIERR Logo) */
+  --color-navy: #12154A;
+  --color-navy-dark: #0C0E34;
+  --color-navy-light: #1D2268;
+  --color-cerulean: #0099DC;
+  --color-cerulean-dark: #007BB3;
+  --color-cerulean-tint: #EDF7FC;
+  --color-amber: #F7941D;
+  --color-amber-dark: #D97B0B;
+  --color-amber-tint: #FEF6EC;
+
+  /* Neutrals */
+  --color-white: #FFFFFF;
+  --color-surface: #F5F7FA;
+  --color-surface-alt: #EDF1F6;
+  --color-border: #DCE2EA;
+  --color-border-strong: #C2CBD6;
+  --color-text: #1A202C;
+  --color-text-muted: #4A5568;
+  --color-text-subtle: #64748B;
+
+  /* Status */
+  --color-success: #15803D;
+  --color-success-tint: #ECFDF3;
+
+  /* Typography */
+  --font-serif: 'Merriweather', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Layout & Spacing */
+  --container-max: 1200px;
+  --section-py: 5rem;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+}

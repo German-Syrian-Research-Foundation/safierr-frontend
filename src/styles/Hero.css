@@ -1,0 +1,138 @@
+.hero {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  padding-block: 4.5rem 4rem;
+  border-bottom: 4px solid var(--color-cerulean);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-amber);
+  margin-bottom: 1.25rem;
+}
+
+.hero__meta-divider {
+  width: 1px;
+  height: 12px;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.hero__title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
+  color: var(--color-white);
+}
+
+.hero__subtitle {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: #CBD5E1;
+  margin-bottom: 2rem;
+  max-width: 600px;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+}
+
+.hero__panel {
+  background-color: var(--color-navy-dark);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 3px solid var(--color-amber);
+  border-radius: var(--radius-sm);
+  padding: 1.75rem;
+}
+
+.hero__panel-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-cerulean);
+  margin-bottom: 0.35rem;
+}
+
+.hero__panel-title {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.625rem;
+  margin-bottom: 1.5rem;
+}
+
+.countdown-cell {
+  background-color: var(--color-navy);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0.85rem 0.5rem;
+  text-align: center;
+  border-radius: var(--radius-sm);
+}
+
+.countdown-cell__value {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-white);
+  line-height: 1.1;
+}
+
+.countdown-cell__label {
+  display: block;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94A3B8;
+  margin-top: 0.35rem;
+}
+
+.hero__details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.875rem;
+  color: #E2E8F0;
+}
+
+.hero__detail-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.hero__detail-row svg {
+  color: var(--color-cerulean);
+  flex-shrink: 0;
+}
+
+@media (max-width: 960px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+  }
+}
