@@ -1,0 +1,16 @@
+# Production compose for the DSFG VPS (/opt/safierr-frontend).
+# Caddy runs in its own container on the external caddy_default network
+# and proxies to safierr-frontend:80. No ports are published.
+services:
+  frontend:
+    image: ghcr.io/german-syrian-research-foundation/safierr-frontend:latest
+    container_name: safierr-frontend
+    restart: unless-stopped
+    expose:
+      - "80"
+    networks:
+      - caddy_default
+
+networks:
+  caddy_default:
+    external: true
