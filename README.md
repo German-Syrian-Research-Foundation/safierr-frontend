@@ -98,62 +98,7 @@ Preview the production build locally before deploying:
 npm run preview
 ```
 
-The static output is generated in the `dist/` directory. See [Deployment](#deployment) for how it is shipped.
-
-## Deployment
-
-The portal is deployed in two ways from the same `main` branch:
-
-| Target | Workflow | Base path |
-|---|---|---|
-| GitHub Pages | `.github/workflows/deploy.yml` | `/safierr-frontend/` (default) |
-| Docker image on GHCR (DSFG VPS) | `.github/workflows/docker.yml` | `/` |
-
-The Vite `base` path is set at build time via the `VITE_BASE` environment variable (see `vite.config.js`). If unset, it defaults to `/safierr-frontend/` for GitHub Pages.
-
-### Docker
-
-The `Dockerfile` is a multi-stage build:
-
-1. **Build stage** (`node:20-alpine`): `npm ci` + `npm run build` with `VITE_BASE=/`
-2. **Serve stage** (`nginx:1.27-alpine`): serves `dist/` using `deploy/nginx.conf` (SPA fallback to `index.html`, long-term caching for hashed `/assets/`, no-cache for `index.html`, gzip)
-
-Build and run locally:
-
-```bash
-docker build -t safierr-frontend .
-docker run --rm -p 8080:80 safierr-frontend
-```
-
-Then open `http://localhost:8080`.
-
-### Container image (CI)
-
-On every push to `main` (and on `v*` tags), GitHub Actions builds the image and pushes it to the private GitHub Container Registry:
-
-```
-ghcr.io/german-syrian-research-foundation/safierr-frontend
-```
-
-Tags: `latest` (main branch), short commit SHA (e.g. `sha-bee845a`), and semver for `v*` tags (e.g. `1.2.0`).
-
-**To release a change:** merge to `main`. No manual build is needed.
-
-### Production (DSFG VPS)
-
-The production server pulls the image and runs it with `deploy/docker-compose.yml`:
-
-- No ports are published. The container joins the external `caddy_default` Docker network.
-- The shared Caddy reverse proxy routes the public domain to `safierr-frontend:80` and handles HTTPS.
-- The VPS authenticates to GHCR with a read-only token (`read:packages`), so the package stays private.
-
-Update on the server:
-
-```bash
-cd /opt/safierr-frontend && docker compose pull && docker compose up -d
-```
-
-> **Note for contributors:** don't hardcode absolute asset paths like `/safierr-frontend/...` in code. Use relative imports or `import.meta.env.BASE_URL`, so the site works under both base paths.
+The static output is generated in the `dist/` directory and can be deployed to any static host, VPS (Apache/Nginx), or Laravel/Inertia frontend pipeline.
 
 ## Customization Guide
 
